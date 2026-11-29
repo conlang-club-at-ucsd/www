@@ -1,7 +1,7 @@
 {
  "_readme": "Source of truth for the tlag dictionary. Edit entries here (keep array order stable; new words slot in alphabetically by 't'), then run: node scripts/build-tlag.mjs",
  "updated": "2026-11-14",
- "count": 911,
+ "count": 933,
  "entries": [
   {
    "t": "a",
@@ -2701,7 +2701,8 @@
    "t": "kiki",
    "en": "to be round or soft",
    "pos": "Verb",
-   "ety": "from kiki",
+   "ety": "from kiki"
+  },
   {
    "t": "kilaa",
    "en": "hand",
@@ -6439,7 +6440,7 @@
   {
    "t": "tuoligo",
    "en": "to use AI in your language learning app",
-   "pos": "Noun",
+   "pos": "Noun"
   },
   {
    "t": "tupaa",
