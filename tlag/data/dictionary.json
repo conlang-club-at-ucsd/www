@@ -6831,12 +6831,21 @@
    ]
   },
   {
+   "t": "vfaar",
+   "en": "bush rabbit, Sylvilagus bachmani",
+   "pos": "Noun",
+   "ety": "from Ipai ʼephar",
+   "cats": [
+    "organisms"
+   ]
+  },
+  {
    "t": "vjorogko",
    "en": "fetish, paraphilia",
    "pos": "Noun",
    "ety": "a priori",
    "cats": [
-    "LGBTQ"
+    "Sexuality"
    ]
   },
   {
