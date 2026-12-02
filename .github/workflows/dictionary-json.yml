@@ -1,0 +1,52 @@
+name: Dictionary JSON
+
+# attempts to fix common dictionary errors on push
+
+on:
+  push:
+    paths:
+      - tlag/data/dictionary.json
+  pull_request:
+    paths:
+      - tlag/data/dictionary.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dictionary-json-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - name: Auto-repair common mistakes (main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'github-actions[bot]'
+        run: node scripts/check-dictionary.mjs --fix
+
+      - name: Commit repairs
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'github-actions[bot]'
+        run: |
+          if git diff --quiet -- tlag/data/dictionary.json; then
+            echo "No repairs needed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tlag/data/dictionary.json
+          git commit -m "Auto-repair dictionary.json"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Validate dictionary.json
+        run: node scripts/check-dictionary.mjs

@@ -4,6 +4,9 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-content.mjs && node scripts/build-tlag.mjs && node scripts/build-sitemap.mjs",
+    "prebuild": "node scripts/check-dictionary.mjs",
+    "check:dict": "node scripts/check-dictionary.mjs",
+    "fix:dict": "node scripts/check-dictionary.mjs --fix",
     "dev": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
     "say": "node scripts/say.mjs",
