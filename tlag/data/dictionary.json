@@ -1273,7 +1273,7 @@
    "t": "haataak",
    "en": "hot dog",
    "pos": "Noun",
-   "ety": "from English hot dog",
+   "ety": "From English hot dog",
    "cats": [
     "food and drink"
    ]
@@ -1284,6 +1284,15 @@
    "pos": "Noun",
    "cats": [
     "food and drink"
+   ]
+  },
+  {
+   "t": "hasupil",
+   "en": "California grunion",
+   "pos": "Noun",
+   "ety": "From Kumeyaay hashuupill",
+   "cats": [
+    "organisms"
    ]
   },
   {
